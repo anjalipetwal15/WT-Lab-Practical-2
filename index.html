@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glassmorphism Neon UI</title>
+
+    <style>
+
+        /* Reset */
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Background Styling */
+        body{
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #020617);
+            overflow-x: hidden;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* Animated Neon Background Circles */
+        body::before,
+        body::after{
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            animation: floating 8s infinite alternate ease-in-out;
+        }
+
+        body::before{
+            background: #00ffff;
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after{
+            background: #ff00ff;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        @keyframes floating{
+            from{
+                transform: translateY(0px) translateX(0px);
+            }
+            to{
+                transform: translateY(40px) translateX(20px);
+            }
+        }
+
+        /* Main Heading */
+        h1{
+            text-align: center;
+            color: white;
+            font-size: 42px;
+            margin-bottom: 50px;
+            text-shadow:
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 40px #00ffff;
+            animation: glowText 2s infinite alternate;
+        }
+
+        @keyframes glowText{
+            from{
+                text-shadow:
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff;
+            }
+            to{
+                text-shadow:
+                    0 0 20px #00ffff,
+                    0 0 40px #00ffff,
+                    0 0 60px #00ffff;
+            }
+        }
+
+        /* Container */
+        .container{
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* Glassmorphism Card */
+        .box{
+            width: 320px;
+            padding: 30px;
+            border-radius: 20px;
+
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            box-shadow:
+                0 0 15px rgba(0,255,255,0.4),
+                0 0 30px rgba(255,0,255,0.2);
+
+            color: white;
+
+            transition:
+                transform 0.4s ease,
+                box-shadow 0.4s ease;
+
+            position: relative;
+            overflow: hidden;
+
+            animation: fadeUp 1s ease forwards;
+        }
+
+        /* Smooth Entry Animation */
+        @keyframes fadeUp{
+            from{
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Neon Hover Effect */
+        .box:hover{
+            transform: translateY(-12px) scale(1.03);
+
+            box-shadow:
+                0 0 20px #00ffff,
+                0 0 40px #00ffff,
+                0 0 60px rgba(0,255,255,0.8);
+        }
+
+        /* Shiny Overlay Effect */
+        .box::before{
+            content: "";
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255,255,255,0.2),
+                transparent
+            );
+            transform: rotate(25deg);
+            transition: 0.8s;
+        }
+
+        .box:hover::before{
+            top: 100%;
+            left: 100%;
+        }
+
+        /* Card Titles */
+        h2{
+            color: #00ffff;
+            margin-bottom: 15px;
+            font-size: 26px;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        /* Paragraph */
+        p{
+            line-height: 1.7;
+            color: #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        /* Neon Button */
+        button{
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+
+            transition: 0.4s ease;
+
+            box-shadow:
+                0 0 10px #00ffff,
+                0 0 20px rgba(255,0,255,0.5);
+        }
+
+        button:hover{
+            transform: scale(1.08);
+
+            box-shadow:
+                0 0 20px #00ffff,
+                0 0 40px #ff00ff,
+                0 0 60px #00ffff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px){
+
+            h1{
+                font-size: 30px;
+            }
+
+            .container{
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .box{
+                width: 90%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Glassmorphism Neon Webpage</h1>
+
+    <div class="container">
+
+        <!-- Card 1 -->
+        <div class="box">
+            <h2>About CSS</h2>
+
+            <p>
+                CSS is used to style webpages with beautiful layouts,
+                animations, colors, shadows, and responsive designs.
+            </p>
+
+            <button>Read More</button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="box">
+            <h2>Responsive Design</h2>
+
+            <p>
+                Responsive websites automatically adapt to mobiles,
+                tablets, and desktop screens for better user experience.
+            </p>
+
+            <button>Explore</button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="box">
+            <h2>Modern UI Effects</h2>
+
+            <p>
+                Glassmorphism, neon glow, blur effects, and smooth
+                transitions create futuristic and attractive interfaces.
+            </p>
+
+            <button>Learn More</button>
+        </div>
+
+    </div>
+
+</body>
+</html>
